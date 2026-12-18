@@ -7,6 +7,7 @@ A responsive, premium charcoal-and-silver portfolio starter built with React, Ty
 - Responsive personal portfolio homepage
 - About, focus areas, selected work, approach, and recruiter-focused contact sections
 - Individual project case-study routes at `/projects/:slug`
+- Selected projects: Materials and RedactAI (v0.1.0)
 - Accessible mobile navigation, reduced-motion support, and polished hover states
 - Contact form API using Brevo SMTP/Nodemailer, shared by the local Express server and Vercel Functions
 - Vercel production configuration for React Router fallback and serverless API routes
@@ -57,6 +58,8 @@ Edit `src/data/projects.ts`. Each project uses these fields:
 - `status`: change to `published` when the details and links are accurate
 
 Each project automatically gets a detail page. Keep unknown technical details and outcomes marked as unverified until you can confirm them.
+
+The current selected projects are Materials at `/projects/materials` and RedactAI at `/projects/redactai`. The previous `/projects/kings-mat` URL redirects to Materials for existing shared links.
 
 ### 2. Update your real links and contact details
 
