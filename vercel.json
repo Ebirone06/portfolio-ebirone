@@ -2,9 +2,26 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/resume.pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/projects/kings-mat",
+      "destination": "/projects/materials",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/projects/:slug(materials|redactai)",
+      "destination": "/projects/:slug.html"
+    },
+    {
+      "source": "/((?!api/|assets/|google6f34b0ba7ff071d6\\.html$|robots\\.txt$|sitemap\\.xml$|resume\\.pdf$).*)",
       "destination": "/index.html"
     }
   ]
