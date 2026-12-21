@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense } from 'react';
 import { ArrowLeft, ArrowUpRight, Check, ExternalLink, Github, Lightbulb, Wrench } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { projects } from '../data/projects';
@@ -10,19 +10,6 @@ const RedactAICaseStudy = lazy(() => import('./RedactAICaseStudy').then(({ Redac
 export function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
-
-  useEffect(() => {
-    if (!project) return;
-    const previousTitle = document.title;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previousDescription = description?.content;
-    document.title = `${project.title} | Ebirone Michael`;
-    if (description) description.content = project.summary;
-    return () => {
-      document.title = previousTitle;
-      if (description && previousDescription !== undefined) description.content = previousDescription;
-    };
-  }, [project]);
 
   if (slug === 'kings-mat') return <Navigate to="/projects/materials" replace />;
 
