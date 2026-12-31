@@ -1,3 +1,5 @@
+import { redactAiRelease } from './projects';
+
 export const siteOrigin = 'https://ebironemichael.vercel.app';
 export const portrait = '/ebirone-michael-portrait.webp';
 
@@ -28,7 +30,7 @@ export const pages: Record<string, PageMetadata> = {
   },
   '/projects/redactai': {
     title: 'RedactAI | Ebirone Michael',
-    description: 'Explore RedactAI, an open-source application for detecting, reviewing and redacting sensitive information in PDFs on your own device.',
+    description: `Explore RedactAI ${redactAiRelease.version}, an open-source local PDF redaction app with human review, optional English OCR and export verification.`,
   },
 };
 

@@ -1,3 +1,10 @@
+export const redactAiRelease = {
+  version: 'v0.1.1',
+  title: 'Export Consistency Security Update',
+  releaseUrl: 'https://github.com/Ebirone06/redactai-app/releases/tag/v0.1.1',
+  sourceZipUrl: 'https://github.com/Ebirone06/redactai-app/releases/download/v0.1.1/redactai-linux-source.zip',
+};
+
 export type Project = {
   slug: string;
   number: string;
@@ -36,17 +43,17 @@ export const projects: Project[] = [
   {
     slug: 'redactai', number: '02', title: 'RedactAI',
     category: 'DOCUMENT PRIVACY / OPEN-SOURCE SOFTWARE',
-    summary: "An open-source, local-first PDF redaction platform designed to detect, review and remove sensitive information from documents while keeping document processing on the user's computer.",
+    summary: "An open-source, local-first PDF redaction app for identifying, reviewing and permanently removing selected sensitive information from digital and scanned PDFs.",
     status: 'released',
     role: 'Open-source software · initial public release v0.1.0.',
     problem: 'PDFs can contain sensitive information that should be identified, reviewed, and removed before a document is shared. RedactAI provides a local workflow for that process.',
     approach: 'The installed application scans supported PDF content locally, presents detections for review, accepts manual redaction regions, and verifies the exported PDF before offering it for download.',
-    learnings: 'The release documentation describes the product workflow, local processing model, export checks, and platform limitations. No unverified performance or security outcome is claimed here.',
+    learnings: 'An accepted review change revokes access to previous verified exports, tying each new export to a fresh verification.',
     stack: ['Python', 'FastAPI', 'PyMuPDF Lite', 'NLP', 'OCR'],
     repositoryUrl: 'https://github.com/Ebirone06/redactai-app',
     demoUrl: 'https://ebirone06.github.io/redactai-website/',
-    releaseUrl: 'https://github.com/Ebirone06/redactai-app/releases/tag/v0.1.0',
-    version: 'v0.1.0',
-    license: 'GNU AGPL v3.0 only',
+    releaseUrl: redactAiRelease.releaseUrl,
+    version: redactAiRelease.version,
+    license: 'GNU AGPL-3.0-only',
   },
 ];

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Code2, Download, FileText, Mail, Send, Sparkles, Terminal, UserRound, Workflow } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { ProjectCard } from '../components/ProjectCard';
-import { projects } from '../data/projects';
+import { projects, redactAiRelease } from '../data/projects';
 
 const focusAreas = [
   { number: '01', title: 'Software development', copy: 'Turning a clear problem into a useful, maintainable tool.', icon: Code2 },
@@ -110,7 +110,7 @@ export function Home() {
       <section className="section-wrap work-section" id="work">
         <Reveal className="section-heading work-heading"><div><p className="eyebrow"><span>02</span> / SELECTED WORK</p><h2>Made with intent<span>.</span></h2></div><p className="section-side-note">Every project starts with a question.<br />The details will tell the rest of the story.</p></Reveal>
         <div className="projects-grid">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} total={projects.length} />)}</div>
-        <Reveal className="project-note"><span className="note-symbol"><Code2 size={16} /></span><p>RedactAI v0.1.0 is available as an open-source release.</p><span className="note-tail">OPEN SOURCE · V0.1.0</span></Reveal>
+        <Reveal className="project-note"><span className="note-symbol"><Code2 size={16} /></span><p>RedactAI {redactAiRelease.version} is available as an open-source release.</p><span className="note-tail">OPEN SOURCE · {redactAiRelease.version.toUpperCase()}</span></Reveal>
       </section>
 
       <section className="section-wrap approach-section">

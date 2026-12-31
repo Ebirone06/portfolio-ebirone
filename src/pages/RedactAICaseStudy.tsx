@@ -4,7 +4,7 @@ import {
   ScanSearch, ShieldCheck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { Project } from '../data/projects';
+import { redactAiRelease, type Project } from '../data/projects';
 import { Reveal } from '../components/Reveal';
 
 const capabilities = [
@@ -25,10 +25,10 @@ const workflow = [
 
 const limitations = [
   'Linux x86-64 with Python 3.12 is the verified platform; Windows and macOS are unverified.',
-  'The v0.1.0 distribution is a source ZIP archive. Native installers are not available.',
+  'The Linux distribution is a source ZIP archive. Native installers are not available.',
   'The release archive is unsigned; the release provides a separate SHA-256 checksum for integrity checking.',
   'English OCR is optional and requires local Tesseract language data. Detection and OCR have documented coverage limits.',
-  'Review the application’s findings and the exported document before sharing it.',
+  'Review automatic detections and the final export before sharing. Some PDF structures may prevent verified export.',
 ];
 
 export function RedactAICaseStudy({ project }: { project: Project }) {
@@ -47,7 +47,7 @@ export function RedactAICaseStudy({ project }: { project: Project }) {
             <span><small>LICENSE</small>{project.license}</span>
             <span><small>VERIFIED PLATFORM</small>Linux x86-64 · Python 3.12</span>
           </div>
-          <div className="redactai-status"><Check size={14} /> Released · source package available</div>
+          <div className="redactai-status"><Check size={14} /> Released · Open Source</div>
           <div className="redactai-actions">
             <a className="button button-light" href={project.demoUrl} target="_blank" rel="noreferrer">Visit official website <Globe2 size={15} /></a>
             <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">View source code <GitBranch size={15} /></a>
@@ -70,7 +70,7 @@ export function RedactAICaseStudy({ project }: { project: Project }) {
       </section>
 
       <section className="redactai-case-section redactai-capabilities-section">
-        <Reveal className="redactai-section-heading"><p className="eyebrow"><span>02</span> / CORE CAPABILITIES</p><h2>Find, review<br /><span>and verify.</span></h2><p className="redactai-section-note">Capabilities summarized from the v0.1.0 project documentation.</p></Reveal>
+        <Reveal className="redactai-section-heading"><p className="eyebrow"><span>02</span> / CORE CAPABILITIES</p><h2>Find, review<br /><span>and verify.</span></h2><p className="redactai-section-note">Detection combines pattern matching and natural language processing with optional English OCR and human review.</p></Reveal>
         <div className="redactai-capability-grid">
           {capabilities.map(({ title, icon: Icon, copy }, index) => <Reveal key={title} delay={index * 55}><article className="redactai-capability-card"><span className="redactai-capability-icon"><Icon size={18} /></span><span className="redactai-capability-number">0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article></Reveal>)}
         </div>
@@ -97,7 +97,7 @@ export function RedactAICaseStudy({ project }: { project: Project }) {
 
       <section className="redactai-case-section redactai-privacy-section">
         <Reveal className="redactai-section-heading"><p className="eyebrow"><span>06</span> / SECURITY &amp; PRIVACY</p><h2>Local processing<br /><span>with stated boundaries.</span></h2></Reveal>
-        <Reveal className="redactai-privacy-card"><div className="redactai-privacy-intro"><ShieldCheck size={19} /><div><strong>Documented local-first design</strong><p>The v0.1.0 documentation describes a loopback application that keeps document work on the local computer.</p></div></div><ul><li>Document bytes are not sent to external services during processing, according to the README.</li><li>Review results use a bounded in-memory cache; inactive jobs expire after 30 minutes and may be evicted sooner.</li><li>Uploads are limited to 32 MiB and 500 pages.</li><li>The local single-computer setup is distinct from a shared hosted deployment, which the documentation says needs additional controls.</li></ul><p>These are release-documentation statements, not an independent security certification or a guarantee that all sensitive information will be found.</p></Reveal>
+        <Reveal className="redactai-privacy-card"><div className="redactai-privacy-intro"><ShieldCheck size={19} /><div><strong>Documented local-first design</strong><p>The release documentation describes a loopback application that keeps document work on the local computer.</p></div></div><ul><li>Document bytes are not sent to external services during processing, according to the README.</li><li>Review results use a bounded in-memory cache; inactive jobs expire after 30 minutes and may be evicted sooner.</li><li>Uploads are limited to 32 MiB and 500 pages.</li><li>The local single-computer setup is distinct from a shared hosted deployment, which the documentation says needs additional controls.</li></ul><p>These are release-documentation statements, not an independent security certification or a guarantee that all sensitive information will be found.</p></Reveal>
       </section>
 
       <section className="redactai-case-section redactai-engineering-section">
@@ -107,17 +107,17 @@ export function RedactAICaseStudy({ project }: { project: Project }) {
 
       <section className="redactai-case-section redactai-validation-section">
         <Reveal className="redactai-section-heading"><p className="eyebrow"><span>08</span> / TESTING &amp; VALIDATION</p><h2>Release checks<br /><span>with documented scope.</span></h2></Reveal>
-        <Reveal className="redactai-validation-card"><div className="redactai-validation-top"><span className="redactai-capability-icon"><Check size={18} /></span><div><strong>v0.1.0 release documentation</strong><p>Automated pytest instructions, package verification, and a synthetic-PDF smoke-test workflow are documented.</p></div></div><div className="redactai-validation-facts"><span>RELEASE TARGET <b>Linux x86-64 · Python 3.12</b></span><span>OCR <b>Optional · English</b></span><span>PACKAGE INTEGRITY <b>SHA-256 checksum supplied</b></span></div><p>The tagged release materials do not publish a test-count or a “zero vulnerabilities across 62 packages” result, so no such numerical claim is made here. The security audit is release-specific and does not establish ongoing security status.</p></Reveal>
+        <Reveal className="redactai-validation-card"><div className="redactai-validation-top"><span className="redactai-capability-icon"><Check size={18} /></span><div><strong>{project.version} release documentation</strong><p>Automated pytest instructions, package verification, and a synthetic-PDF smoke-test workflow are documented.</p></div></div><div className="redactai-validation-facts"><span>RELEASE TARGET <b>Linux x86-64 · Python 3.12</b></span><span>OCR <b>Optional · English</b></span><span>PACKAGE INTEGRITY <b>SHA-256 checksum supplied</b></span></div><p>Verification covers accepted targets and documented export checks.</p></Reveal>
       </section>
 
       <section className="redactai-case-section redactai-release-section">
-        <Reveal className="redactai-section-heading"><p className="eyebrow"><span>09</span> / OPEN-SOURCE RELEASE</p><h2>Public source.<br /><span>GNU AGPL v3.0 only.</span></h2></Reveal>
-        <Reveal className="redactai-release-card"><div className="redactai-release-copy"><p>RedactAI v0.1.0 is distributed as a free and open-source source archive through GitHub Releases. The project source identifies its license as GNU AGPL v3.0 only and includes a separate checksum alongside the archive.</p><div className="redactai-release-links"><a className="button button-light" href={project.demoUrl} target="_blank" rel="noreferrer">Visit official website <ArrowUpRight size={15} /></a><a className="button button-light" href={project.repositoryUrl} target="_blank" rel="noreferrer">View source code <ArrowUpRight size={15} /></a><a className="text-link" href={project.releaseUrl} target="_blank" rel="noreferrer">View GitHub release <ArrowUpRight size={15} /></a></div></div><div className="redactai-release-stamp"><span>OPEN SOURCE</span><strong>v0.1.0</strong><small>GNU AGPL 3.0 ONLY</small></div></Reveal>
+        <Reveal className="redactai-section-heading"><p className="eyebrow"><span>09</span> / OPEN-SOURCE RELEASE</p><h2>{project.version} —<br /><span>{redactAiRelease.title}</span></h2></Reveal>
+        <Reveal className="redactai-release-card"><div className="redactai-release-copy"><p>This update improves export consistency after the initial v0.1.0 release. Once the local app accepts a review change, previous verified PDF and audit download links are revoked. Fresh verification is required before the updated export becomes available. Previously downloaded files cannot be recalled. The local-first workflow is unchanged.</p><div className="redactai-release-links"><a className="button button-light" href={project.demoUrl} target="_blank" rel="noreferrer">Visit official website <ArrowUpRight size={15} /></a><a className="button button-light" href={project.repositoryUrl} target="_blank" rel="noreferrer">View source code <ArrowUpRight size={15} /></a><a className="text-link" href={project.releaseUrl} target="_blank" rel="noreferrer">View GitHub release <ArrowUpRight size={15} /></a><a className="text-link" href={redactAiRelease.sourceZipUrl} target="_blank" rel="noreferrer">Download Linux source ZIP <Download size={15} /></a></div></div><div className="redactai-release-stamp"><span>OPEN SOURCE</span><strong>{project.version}</strong><small>{project.license}</small></div></Reveal>
       </section>
 
       <section className="redactai-case-section redactai-limitations-section">
         <Reveal className="redactai-section-heading"><p className="eyebrow"><span>10</span> / KNOWN LIMITATIONS</p><h2>Know the release<br /><span>before installing.</span></h2></Reveal>
-        <Reveal className="redactai-limitations-card"><div className="redactai-privacy-intro"><CircleAlert size={19} /><div><strong>v0.1.0 scope</strong><p>Confirmed in the official release documentation.</p></div></div><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></Reveal>
+        <Reveal className="redactai-limitations-card"><div className="redactai-privacy-intro"><CircleAlert size={19} /><div><strong>{project.version} scope</strong><p>Confirmed in the official release documentation.</p></div></div><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></Reveal>
       </section>
 
       <div className="detail-next"><div><p className="eyebrow">NEXT UP</p><h2>More work, more learning.</h2></div><Link to="/#work" className="round-arrow" aria-label="Return to all projects"><ArrowUpRight size={23} /></Link></div>
