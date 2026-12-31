@@ -7,7 +7,7 @@ A responsive, premium charcoal-and-silver portfolio starter built with React, Ty
 - Responsive personal portfolio homepage
 - About, focus areas, selected work, approach, and recruiter-focused contact sections
 - Individual project case-study routes at `/projects/:slug`
-- Selected projects: Materials and RedactAI (v0.1.0)
+- Selected projects: Materials and RedactAI (v0.1.1)
 - Accessible mobile navigation, reduced-motion support, and polished hover states
 - Contact form API using Brevo SMTP/Nodemailer, shared by the local Express server and Vercel Functions
 - Vercel production configuration for React Router fallback and serverless API routes
